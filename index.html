@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>My Website</title>
+<link rel="stylesheet" href="css/style.css">
+    <!-- LINKING YOUR CSS FILE -->
+    <link rel="stylesheet" href="style.css">
+</head>
+</html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom Cursor Demo</title>
+  <style>
+    /* hide the default arrow cursor */
+    * {
+      cursor: none;
+    }
+
+    /* custom cursor container */
+    #cursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* outer ring */
+    #cursor-outer {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border: 2px solid rgba(0,0,0,0.8);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.15s ease, height 0.15s ease, border-color 0.15s ease;
+    }
+
+    /* inner dot */
+    #cursor-inner {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: rgba(0,0,0,0.9);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: transform 0.05s ease;
+    }
+
+    /* on hover of interactive elements — expand outer */
+    .cursor-hover #cursor-outer {
+      width: 70px;
+      height: 70px;
+      border-color: #ff2972;
+    }
+
+    /* on click — shrink inner dot slightly */
+    .cursor-click #cursor-inner {
+      transform: translate(-50%, -50%) scale(0.6);
+    }
+
+    /* simple page content for demo */
+    body {
+      font-family: sans-serif;
+      padding: 2rem;
+    }
+    a, button {
+      margin: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      background: #333;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- custom cursor markup -->
+  <div id="cursor">
+    <div id="cursor-outer"></div>
+    <div id="cursor-inner"></div>
+  </div>
+
+  <h1>Custom Cursor Demo</h1>
+  <p>Move around, hover over the links/buttons, and click to see effects.</p>
+
+  <a href="#">Link Example</a>
+  <button>Button Example</button>
+
+  <!-- jQuery (optional if you prefer vanilla JS) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    const $cursor = $('#cursor');
+    const $inner = $('#cursor-inner');
+    const $outer = $('#cursor-outer');
+
+    let mouseX = window.innerWidth/2, mouseY = window.innerHeight/2;
+    let outerX = mouseX, outerY = mouseY;
+
+    $(window).on('mousemove', e => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      // move inner & container instantly
+      $inner.css({ left: mouseX + 'px', top: mouseY + 'px' });
+      $cursor.css({ left: mouseX + 'px', top: mouseY + 'px' });
+    });
+
+    function animateOuter() {
+      outerX += (mouseX - outerX) * 0.15;
+      outerY += (mouseY - outerY) * 0.15;
+      $outer.css({ left: outerX + 'px', top: outerY + 'px' });
+      requestAnimationFrame(animateOuter);
+    }
+    animateOuter();
+
+    // hover effect
+    $('a, button').on('mouseenter', () => $cursor.addClass('cursor-hover'))
+                  .on('mouseleave', () => $cursor.removeClass('cursor-hover'));
+
+    // click effect
+    $(window).on('mousedown', () => $cursor.addClass('cursor-click'))
+             .on('mouseup', () => $cursor.removeClass('cursor-click'));
+  </script>
+
+</body>
+</html>
